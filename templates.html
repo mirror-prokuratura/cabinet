@@ -108,7 +108,7 @@ footer{padding:0 max(4vw,16px) 32px;color:var(--mute);font-size:14px}
 <script>
 // Шаблоны постановлений прокуратуры Mirror. Сокращения в текстах:
 // {S} — «сотрудника LSPD Имя [№ паспорта]», {D} — то же в дательном падеже, {R} — руководство структуры.
-const RANKS = ['Младший прокурор','Прокурор','Старший прокурор','Помощник Генерального прокурора','Заместитель Генерального прокурора','Первый заместитель Генерального прокурора','Генеральный прокурор'];
+const RANKS = ['Младший прокурор','Прокурор','Старший прокурор','Помощник Генерального прокурора','Заместитель Генерального прокурора','Первый заместитель Генерального прокурора','Генеральный прокурор','Куратор GOV'];
 
 // Тяжесть статей УК (число звёздочек), редакция 20.12.2026
 const UK = {};
@@ -650,9 +650,9 @@ $('l-font').innerHTML=FONTS.map(f=>`<option style="font-family:'${f}'">${f}</opt
 const store=()=>ck.set(Object.fromEntries(PK.map(k=>[k,S.v[k]||''])));
 for(const [i,k] of [['l-font','font'],['l-size','size'],['l-sw','sw']])$(i).onchange=e=>{S.v[k]=e.target.value;store();out();save()};
 // личный кабинет
-$('ranks').innerHTML=RANKS.map((x,i)=>`<label><input type="radio" name="rank" id="p-r${i}" value="${x}">${x}</label>`).join('');
+$('ranks').innerHTML=RANKS.slice(0,7).map((x,i)=>`<label><input type="radio" name="rank" id="p-r${i}" value="${x}">${x}</label>`).join('');
 const pick=()=>$('ranks').querySelector(':checked')?.value||'',iov=()=>{const l=RANKS.indexOf(pick());$('iob').hidden=!(l>2&&l<6);$('iob').style.display=$('iob').hidden?'none':''};
-const cab=()=>{RANKS.forEach((x,i)=>$('p-r'+i).checked=x===S.v.rank);$('p-io').checked=!!S.v.io;for(const k of ['me','mail','sign'])$('p-'+k).value=S.v[k]||'';iov();$('dlg').showModal()};
+const cab=()=>{RANKS.slice(0,7).forEach((x,i)=>$('p-r'+i).checked=x===S.v.rank);$('p-io').checked=!!S.v.io;for(const k of ['me','mail','sign'])$('p-'+k).value=S.v[k]||'';iov();$('dlg').showModal()};
 $('cab').onclick=cab;$('ranks').onchange=iov;$('p-x').onclick=()=>$('dlg').close();
 $('pf').onsubmit=e=>{e.preventDefault();const r=pick();if(!r){$('p-r0').focus();return}Object.assign(S.v,{rank:r,io:$('p-io').checked&&!$('iob').hidden?1:'',me:$('p-me').value.trim(),mail:$('p-mail').value.trim(),sign:$('p-sign').value.trim()});store();$('dlg').close();draw();save()};
 $('p-del').onclick=()=>{ck.del();for(const k of PK)delete S.v[k];$('dlg').close();draw();save()};
