@@ -590,7 +590,7 @@ function check(t, v) {
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const PK=['rank','io','me','mail','sign','font','size','sw'];
-const today=()=>new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}).replace(/\s*г\.$/,' года');
+const today=()=>new Date().toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long',year:'numeric'}).replace(/\s*г\.$/,' года');
 const ck={get(){try{const m=document.cookie.match(/(?:^|; )cprof=([^;]*)/);if(m)return JSON.parse(decodeURIComponent(m[1]))}catch(e){}try{return JSON.parse(localStorage.getItem('cprof')||localStorage.getItem('mirror-me')||'null')}catch(e){return null}},
  set(p){const x=JSON.stringify(p);try{document.cookie='cprof='+encodeURIComponent(x)+';path=/;max-age=31536000;samesite=lax'+(location.protocol==='https:'?';secure':'')}catch(e){}try{localStorage.setItem('cprof',x)}catch(e){}},
  del(){try{document.cookie='cprof=;path=/;max-age=0'}catch(e){}try{localStorage.removeItem('cprof');localStorage.removeItem('mirror-me')}catch(e){}}};
